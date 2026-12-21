@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 from datetime import UTC, date
 from pathlib import Path
@@ -32,13 +33,14 @@ def _blame_age(root, rel_path, lineno, today):
     try:
         out = subprocess.run(
             [
-                "git",
+                shutil.which("git") or "git",
                 "-C",
                 str(root),
                 "blame",
                 "--porcelain",
                 "-L",
                 f"{lineno},{lineno}",
+                "--",
                 str(rel_path),
             ],
             capture_output=True,
